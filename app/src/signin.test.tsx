@@ -1061,10 +1061,12 @@ describe('one question on a page', () => {
       await app.open('/signin?txn=txn_1');
       await heading('Sign in to Odin');
       const user = await typeAddress(address);
-      await screen.findByLabelText('Password');
+      const first = await screen.findByLabelText('Password');
+      await waitFor(() => expect(document.activeElement).toBe(first));
       const password = seen(address);
       await user.click(button('Mail me a code'));
-      await screen.findByLabelText('Code from the mail');
+      const second = await screen.findByLabelText('Code from the mail');
+      await waitFor(() => expect(document.activeElement).toBe(second));
       pages.push([password, seen(address)]);
     }
     expect(pages[1]).toEqual(pages[0]);
