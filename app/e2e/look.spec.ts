@@ -47,7 +47,7 @@ const faults = (page: Page) =>
       const text = node.textContent!.trim();
       if (!text || !of.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
         continue;
-      if (of.closest('option, .sr-only, [aria-hidden=true] svg')) continue;
+      if (of.closest('option, .sr-only, [aria-hidden=true] svg, svg[aria-hidden=true]')) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       // Where an ancestor scrolls or shortens with dots, what it hides is not lost.
@@ -125,7 +125,12 @@ async function byArrows(page: Page) {
   const found: string[] = [];
   const reached = new Set<string>();
   for (let k = 0; k < (await items.count()); k += 1) {
+    const before = await page.evaluateHandle(() => document.activeElement);
     await page.keyboard.press('ArrowDown');
+    // The menu moves the focus a moment after the key.
+    await page
+      .waitForFunction((one) => document.activeElement !== one, before, { timeout: 1000 })
+      .catch(() => {});
     const at = await page.evaluate(() => {
       const one = document.activeElement as HTMLElement;
       const style = getComputedStyle(one);
@@ -224,6 +229,7 @@ const twiceTheText = (page: Page) =>
     });
     // An open menu is placed anew, as after a zoom.
     window.dispatchEvent(new Event('resize'));
+    return new Promise<void>((done) => setTimeout(done, 100));
   });
 
 const longerWords = (page: Page) =>
@@ -234,6 +240,9 @@ const longerWords = (page: Page) =>
       if (!text || node.parentElement!.closest('svg, style, script')) continue;
       node.textContent = `${node.textContent} ${text.slice(0, Math.ceil(text.length / 2))}`;
     }
+    // An open menu that grew is placed anew a moment later.
+    window.dispatchEvent(new Event('resize'));
+    return new Promise<void>((done) => setTimeout(done, 100));
   });
 
 async function measure(page: Page, view: View) {
