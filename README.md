@@ -55,3 +55,5 @@ An owner sets a name, a colour and a logo for light and for dark (`app/src/boot/
 ## Licence
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+The iRaven raven mark was drawn for iRaven. © iRaven. It is not covered by the Apache licence of the code.
