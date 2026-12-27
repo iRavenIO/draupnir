@@ -1,0 +1,12 @@
+Subject: Een verzoek om uw gegevens te zien bij {{brand_name}}
+
+Een verzoek om uw gegevens te zien
+
+Een medewerker van {{brand_name}} vraagt uw gegevens te mogen zien. Meld u aan om de reden te lezen en te antwoorden.
+
+Verzoek lezen en beantwoorden:
+{{link}}
+
+U hoeft niet te antwoorden. Had u dit niet verwacht, dan kunt u dit bericht negeren of het verzoek weigeren.
+
+{{brand_name}}

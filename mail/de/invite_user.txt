@@ -1,0 +1,12 @@
+Subject: Sie sind zu {{brand_name}} eingeladen
+
+Sie sind eingeladen
+
+Sie sind eingeladen, ein Konto bei {{brand_name}} anzulegen.
+
+Konto anlegen:
+{{link}}
+
+Wenn Sie diese Einladung nicht erwartet haben, ignorieren Sie diese Nachricht.
+
+{{brand_name}}

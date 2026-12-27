@@ -1,0 +1,12 @@
+Subject: You are invited to {{brand_name}}
+
+You are invited
+
+You are invited to make an account at {{brand_name}}.
+
+Make an account:
+{{link}}
+
+If you did not expect this invitation, ignore this message.
+
+{{brand_name}}

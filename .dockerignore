@@ -1,0 +1,6 @@
+**/node_modules
+**/dist
+dist-mail
+**/test-results
+**/playwright-report
+.git

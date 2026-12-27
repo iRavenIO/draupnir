@@ -1,0 +1,12 @@
+Subject: Bevestig uw e-mailadres voor {{brand_name}}
+
+Bevestig uw e-mailadres
+
+Bevestig dat dit adres van u is voor uw account bij {{brand_name}}.
+
+Adres bevestigen:
+{{link}}
+
+Hebt u hier niet om gevraagd, negeer dan dit bericht.
+
+{{brand_name}}

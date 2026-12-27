@@ -1,0 +1,51 @@
+{
+  "signin_code": {
+    "code": "48291357",
+    "client_name": "Paperwing",
+    "brand_name": "Example",
+    "brand_logo_url": "",
+    "brand_logo_dark_url": "",
+    "brand_color": "#ff8a5c",
+    "base_url": "https://odin.example.test"
+  },
+  "verify_email": {
+    "link": "https://odin.example.test/verify?token=Zm9vYmFyYmF6cXV4&txn=txn_01JEXAMPLE",
+    "brand_name": "Example",
+    "brand_logo_url": "",
+    "brand_logo_dark_url": "",
+    "brand_color": "#ff8a5c",
+    "base_url": "https://odin.example.test"
+  },
+  "reset_password": {
+    "link": "https://odin.example.test/reset?token=Zm9vYmFyYmF6cXV4cXV1eGNvcmdlZ3JhdWx0",
+    "brand_name": "Example",
+    "brand_logo_url": "",
+    "brand_logo_dark_url": "",
+    "brand_color": "#ff8a5c",
+    "base_url": "https://odin.example.test"
+  },
+  "account_changed": {
+    "what": "A passkey was added.",
+    "brand_name": "Example",
+    "brand_logo_url": "",
+    "brand_logo_dark_url": "",
+    "brand_color": "#ff8a5c",
+    "base_url": "https://odin.example.test"
+  },
+  "invite_user": {
+    "link": "https://odin.example.test/register?invite=Zm9vYmFyYmF6",
+    "brand_name": "Example",
+    "brand_logo_url": "",
+    "brand_logo_dark_url": "",
+    "brand_color": "#ff8a5c",
+    "base_url": "https://odin.example.test"
+  },
+  "access_request": {
+    "link": "https://odin.example.test/access",
+    "brand_name": "Example",
+    "brand_logo_url": "",
+    "brand_logo_dark_url": "",
+    "brand_color": "#ff8a5c",
+    "base_url": "https://odin.example.test"
+  }
+}

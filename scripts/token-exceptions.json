@@ -1,0 +1,25 @@
+{
+  "allowed": [
+    {
+      "files": "^app/e2e/look\\.spec\\.ts$",
+      "value": "#[0-9a-f]{6}|rgba\\(",
+      "reason": "The test measures the page: the colours of customers it puts into a mail, and what a browser answers for no ground."
+    },
+    {
+      "files": "^app/e2e/brands\\.ts$",
+      "value": "#[0-9a-f]{6}",
+      "reason": "The colours of the four test brands are values a customer sets, not values of the look."
+    },
+    {
+      "files": "^app/src/look\\.css$",
+      "value": "43\\.75rem",
+      "reason": "A media query cannot read a token. 700 px: a lower window has no room for the whole space over the card."
+    },
+    {
+      "files": "^app/src/look\\.css$",
+      "value": "47\\.5rem",
+      "reason": "A media query cannot read a token. This is the value of --breakpoint-md: below it the header is that of a phone."
+    }
+  ],
+  "stillToRebuild": []
+}

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-mail/
+*.log
+*.tsbuildinfo
+test-results/

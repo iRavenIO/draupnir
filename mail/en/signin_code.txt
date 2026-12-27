@@ -1,0 +1,13 @@
+Subject: Your sign-in code for {{brand_name}}
+
+Your sign-in code
+
+Enter this code to sign in to {{client_name}}:
+
+{{code}}
+
+It is valid for 10 minutes. Do not pass it on to anyone.
+
+If you did not ask for this code, ignore this message.
+
+{{brand_name}}

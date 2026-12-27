@@ -1,0 +1,12 @@
+Subject: Anfrage zur Einsicht in Ihre Daten bei {{brand_name}}
+
+Anfrage zur Einsicht in Ihre Daten
+
+Ein Mitglied von {{brand_name}} möchte Ihre Daten einsehen. Melden Sie sich an, um den Grund zu lesen und zu antworten.
+
+Anfrage lesen und beantworten:
+{{link}}
+
+Sie müssen nicht antworten. Wenn Sie das nicht erwartet haben, können Sie diese Nachricht ignorieren oder die Anfrage ablehnen.
+
+{{brand_name}}

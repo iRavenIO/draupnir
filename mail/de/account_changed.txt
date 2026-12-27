@@ -1,0 +1,11 @@
+Subject: Aktivität in Ihrem Konto bei {{brand_name}}
+
+Aktivität in Ihrem Konto
+
+Das ist in Ihrem Konto bei {{brand_name}} geschehen:
+
+{{what}}
+
+Wenn Sie das selbst waren, können Sie diese Nachricht ignorieren. Wenn nicht, wenden Sie sich an Ihren Administrator.
+
+{{brand_name}}

@@ -1,0 +1,12 @@
+Subject: A request to see your data at {{brand_name}}
+
+A request to see your data
+
+A member of {{brand_name}} asks to see your data. Sign in to read the reason and to answer.
+
+Read and answer the request:
+{{link}}
+
+You do not have to answer. If you did not expect this, you can ignore this message or refuse the request.
+
+{{brand_name}}

@@ -1,0 +1,11 @@
+Subject: Activiteit in uw account bij {{brand_name}}
+
+Activiteit in uw account
+
+Dit is gebeurd in uw account bij {{brand_name}}:
+
+{{what}}
+
+Hebt u dit zelf gedaan, dan kunt u dit bericht negeren. Zo niet, neem dan contact op met uw beheerder.
+
+{{brand_name}}

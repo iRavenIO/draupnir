@@ -1,0 +1,12 @@
+Subject: U bent uitgenodigd voor {{brand_name}}
+
+U bent uitgenodigd
+
+U bent uitgenodigd om een account te maken bij {{brand_name}}.
+
+Account maken:
+{{link}}
+
+Had u deze uitnodiging niet verwacht, negeer dan dit bericht.
+
+{{brand_name}}

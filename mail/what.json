@@ -1,0 +1,44 @@
+{
+  "en": {
+    "password": "Your password was changed.",
+    "email": "Your email address was changed.",
+    "passkey_added": "A passkey was added.",
+    "passkey_removed": "A passkey was removed.",
+    "totp_added": "An authenticator app was added as a second step.",
+    "totp_removed": "The authenticator app was removed.",
+    "identity_added": "A sign-in provider was linked to your account.",
+    "identity_removed": "A linked sign-in provider was removed.",
+    "key_added": "A new key was made.",
+    "key_removed": "A key was revoked.",
+    "account_deleted": "Your account was deleted.",
+    "signin_attempt": "Somebody tried to register with your address. Nothing was changed."
+  },
+  "nl": {
+    "password": "Uw wachtwoord is gewijzigd.",
+    "email": "Uw e-mailadres is gewijzigd.",
+    "passkey_added": "Er is een passkey toegevoegd.",
+    "passkey_removed": "Er is een passkey verwijderd.",
+    "totp_added": "Er is een authenticator-app toegevoegd als tweede stap.",
+    "totp_removed": "De authenticator-app is verwijderd.",
+    "identity_added": "Een aanmeldaanbieder is aan uw account gekoppeld.",
+    "identity_removed": "Een gekoppelde aanmeldaanbieder is verwijderd.",
+    "key_added": "Er is een nieuwe sleutel gemaakt.",
+    "key_removed": "Er is een sleutel ingetrokken.",
+    "account_deleted": "Uw account is verwijderd.",
+    "signin_attempt": "Iemand heeft geprobeerd zich met uw adres te registreren. Er is niets gewijzigd."
+  },
+  "de": {
+    "password": "Ihr Passwort wurde geändert.",
+    "email": "Ihre E-Mail-Adresse wurde geändert.",
+    "passkey_added": "Ein Passkey wurde hinzugefügt.",
+    "passkey_removed": "Ein Passkey wurde entfernt.",
+    "totp_added": "Eine Authenticator-App wurde als zweiter Schritt hinzugefügt.",
+    "totp_removed": "Die Authenticator-App wurde entfernt.",
+    "identity_added": "Ein Anmeldeanbieter wurde mit Ihrem Konto verknüpft.",
+    "identity_removed": "Ein verknüpfter Anmeldeanbieter wurde entfernt.",
+    "key_added": "Ein neuer Schlüssel wurde erstellt.",
+    "key_removed": "Ein Schlüssel wurde widerrufen.",
+    "account_deleted": "Ihr Konto wurde gelöscht.",
+    "signin_attempt": "Jemand hat versucht, sich mit Ihrer Adresse zu registrieren. Es wurde nichts geändert."
+  }
+}

@@ -1,0 +1,177 @@
+/* What the design asks of the parts and the package does not do yet. Each
+   rule stands here once for the whole portal, takes tokens only, and goes when the package does it. */
+
+/* In a low window the card of the pages before signing in begins higher (SignInCard.tsx). */
+@media (max-height: 43.75rem) {
+  [data-card-page] {
+    padding-top: var(--space-7);
+  }
+}
+
+/* On dark a state at 12 percent is grey. */
+[data-theme='dark'] {
+  --color-success-subtle: color-mix(in srgb, var(--color-success) 14%, var(--color-card));
+  --color-warning-subtle: color-mix(in srgb, var(--color-warning) 14%, var(--color-card));
+  --color-danger-subtle: color-mix(in srgb, var(--color-danger) 14%, var(--color-card));
+  --color-info-subtle: color-mix(in srgb, var(--color-info) 14%, var(--color-card));
+}
+
+/* One line around a field that has the focus: the ring. Its own line steps back, and a refused field has
+   the ring in the colour of the refusal. */
+[data-ui='field'] :focus-visible {
+  border-color: var(--color-border);
+}
+[aria-invalid='true']:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+/* A refused field has the sign of a refusal before the words. */
+[data-refused]::before,
+:is([data-limit='near'], [data-limit='full']) span > bdi::before {
+  content: '!' / '';
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--space-3) + var(--space-half));
+  height: calc(var(--space-3) + var(--space-half));
+  margin-inline-end: var(--space-1);
+  border: thin solid currentColor;
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+/* A bar of usage is data, and a state only near its end or at it. */
+[data-limit] [role='progressbar'] > * {
+  background-color: var(--color-data-1);
+}
+[data-limit='near'] [role='progressbar'] > * {
+  background-color: var(--color-warning);
+}
+[data-limit='full'] [role='progressbar'] > * {
+  background-color: var(--color-danger);
+}
+[data-limit='near'] span:has(> bdi) {
+  color: var(--color-warning);
+}
+[data-limit='full'] span:has(> bdi) {
+  color: var(--color-danger);
+}
+
+/* What cannot be pressed has no colour of its own. */
+[data-ui='button']:disabled {
+  border-color: transparent;
+  background-color: var(--color-well);
+  color: var(--color-text-3);
+  opacity: 1;
+}
+
+/* A switch that is off is an empty track. */
+[role='switch'][data-state='unchecked'] {
+  background-color: var(--color-chosen);
+  /* The line takes the place of half the padding, so that the knob stays where it is. */
+  border: thin solid var(--color-line-control);
+  padding: calc(var(--space-half) / 2);
+}
+[role='switch'][data-state='unchecked'] > span {
+  background-color: var(--color-text-muted);
+}
+
+/* The chosen one of a menu. */
+[role='menuitemradio'][data-state='checked'] {
+  background-color: var(--color-chosen);
+  font-weight: var(--font-weight-semibold);
+}
+/* On dark `chosen` is the ground of the menu itself. */
+[data-theme='dark'] [role='menuitemradio'][data-state='checked'] {
+  background-color: var(--color-quiet-pressed);
+}
+
+/* The tick of the chosen one is a thin shape, so it takes the mark. */
+[role='menuitemradio'] svg {
+  color: var(--color-primary-on-surface);
+}
+/* A choice in a menu with other things is a group of its own. */
+[role='menu'] > [role='group']:not(:first-child) {
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: thin solid var(--color-line-raised);
+}
+[role='menu'] > [role='group']:not(:last-child) {
+  margin-bottom: var(--space-1);
+  padding-bottom: var(--space-1);
+  border-bottom: thin solid var(--color-line-raised);
+}
+/* A menu of the bar at the top ends where its button ends, and on a phone it stays off the edge. */
+:root:has([data-bar] [aria-haspopup='menu'][aria-expanded='true']) [role='menu'] {
+  translate: calc(var(--radix-dropdown-menu-trigger-width) - 100%) 0;
+}
+@media (width < 47.5rem) {
+  :root:has([data-bar] [aria-haspopup='menu'][aria-expanded='true']) [role='menu'] {
+    translate: calc(-1 * var(--space-4)) 0;
+  }
+}
+
+/* One shape for every quiet button, one that warns too: that one differs in its word. Under the pointer the
+   ground changes and not the line. */
+:is([data-ui='button'], a):is(.border-border, .border-line-control):enabled,
+a.border-border {
+  border-color: var(--color-border);
+}
+/* Its own ground, so that it is seen on a band too. */
+:is([data-ui='button'], a):is(.border-border, .border-line-control):not(
+    :hover,
+    :active,
+    :disabled
+  ) {
+  background-color: var(--color-card);
+}
+[data-theme='dark']
+  :is([data-ui='button'], a):is(.border-border, .border-line-control):not(
+    :hover,
+    :active,
+    :disabled
+  ) {
+  background-color: var(--color-surface-raised);
+}
+/* On dark a dialog has the ground of the button, so the button has a line that is seen. */
+[data-theme='dark']
+  [role$='dialog']
+  [data-ui='button']:is(.border-border, .border-line-control):enabled {
+  border-color: var(--color-line-control);
+}
+
+/* The head of a dialog is as high as its title, and the cross stands in the middle of it. The buttons at the
+   end are further away than the text. */
+[role$='dialog'] > div:first-child > button {
+  margin-block: calc((var(--text-dialog--line-height) - var(--control-height)) / 2);
+}
+[role$='dialog'] > .justify-end:last-child {
+  margin-top: var(--space-2);
+}
+
+/* A field for a day is as wide as the others, and the button of its calendar stands in it. */
+[data-ui='field'] div:has(> input + [aria-haspopup='dialog']) {
+  width: 100%;
+  gap: 0;
+}
+[data-ui='field'] input:has(+ [aria-haspopup='dialog']) {
+  padding-inline-end: var(--control-height);
+}
+[data-ui='field'] input + [aria-haspopup='dialog'] {
+  justify-content: flex-end;
+  margin-inline-start: calc(-1 * var(--control-height));
+  padding-inline-end: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+/* What is selected can be read in both themes. */
+::selection {
+  background-color: var(--color-chosen);
+  color: var(--color-text);
+}
+
+/* On dark the code to scan is a light tile. On light it has no edge, and its free space reaches into that of
+   the card. */
+:root:not([data-theme='dark']) [data-qr] {
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-4));
+}

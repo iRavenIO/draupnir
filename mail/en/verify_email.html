@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Confirm your email address for {{brand_name}}</title>
+<style>
+@media (prefers-color-scheme: dark) {
+  .bg { background-color: #121817 !important; }
+  .card { background-color: #1a2220 !important; border-color: #2b3633 !important; }
+  .t { color: #ecf1ef !important; }
+  .m { color: #abb9b4 !important; }
+  .day { display: none !important; }
+  .night { display: block !important; }
+  .l { color: #83cdb9 !important; }
+  .b { background-color: #f5885d !important; }
+}
+</style>
+<style>
+.b { background-color: oklch(from {{brand_color}} min(l, 0.6) c h) !important; }
+@media (prefers-color-scheme: dark) {
+  .b { background-color: oklch(from {{brand_color}} max(l, 0.6) c h) !important; }
+}
+</style>
+</head>
+<body class="bg" style="overflow-wrap:anywhere;margin:0;padding:0;background-color:#f4f6f5">
+<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f6f5">
+<tr><td align="center" style="padding:16px 8px">
+<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border:1px solid #dce2df;border-radius:16px;border-collapse:separate">
+<tr><td align="left" style="padding:24px">
+<img class="day" src="{{brand_logo_url}}" alt="" style="display:block;max-width:180px;max-height:48px;border:0;margin:0 0 8px">
+<img class="night" src="{{brand_logo_dark_url}}" alt="" style="display:none;max-width:180px;max-height:48px;border:0;margin:0 0 8px">
+<p class="t" style="margin:0 0 24px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#111a18;font-weight:bold;overflow-wrap:anywhere">{{brand_name}}</p>
+<h1 class="t" style="margin:0 0 16px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:22px;line-height:1.3;color:#111a18">Confirm your email address</h1>
+<p class="t" style="margin:0 0 16px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#111a18">Confirm that this address is yours for your account at {{brand_name}}.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px">
+<tr><td class="b" style="padding:2px;border-radius:999px;background-color:#c4481a">
+<a class="card t" href="{{link}}" style="display:block;padding:10px 24px;border-radius:999px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:#111a18;background-color:#ffffff;text-decoration:none">Confirm the address</a>
+</td></tr>
+</table>
+<p class="m" style="margin:0 0 4px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#46544f">Or open this address:</p>
+<p style="margin:0 0 16px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;word-break:break-all"><a class="l" href="{{link}}" style="color:#1c6656;text-decoration:underline">{{link}}</a></p>
+<p class="m" style="margin:24px 0 0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#46544f">If you did not ask for this, ignore this message.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

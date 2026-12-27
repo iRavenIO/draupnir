@@ -1,0 +1,13 @@
+Subject: Uw inlogcode voor {{brand_name}}
+
+Uw inlogcode
+
+Voer deze code in om u aan te melden bij {{client_name}}:
+
+{{code}}
+
+De code is 10 minuten geldig. Geef hem aan niemand door.
+
+Hebt u niet om deze code gevraagd, negeer dan dit bericht.
+
+{{brand_name}}

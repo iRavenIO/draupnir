@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Uw inlogcode voor {{brand_name}}</title>
+<style>
+@media (prefers-color-scheme: dark) {
+  .bg { background-color: #121817 !important; }
+  .card { background-color: #1a2220 !important; border-color: #2b3633 !important; }
+  .t { color: #ecf1ef !important; }
+  .m { color: #abb9b4 !important; }
+  .day { display: none !important; }
+  .night { display: block !important; }
+}
+</style>
+</head>
+<body class="bg" style="overflow-wrap:anywhere;margin:0;padding:0;background-color:#f4f6f5">
+<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f6f5">
+<tr><td align="center" style="padding:16px 8px">
+<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border:1px solid #dce2df;border-radius:16px;border-collapse:separate">
+<tr><td align="left" style="padding:24px">
+<img class="day" src="{{brand_logo_url}}" alt="" style="display:block;max-width:180px;max-height:48px;border:0;margin:0 0 8px">
+<img class="night" src="{{brand_logo_dark_url}}" alt="" style="display:none;max-width:180px;max-height:48px;border:0;margin:0 0 8px">
+<p class="t" style="margin:0 0 24px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#111a18;font-weight:bold;overflow-wrap:anywhere">{{brand_name}}</p>
+<h1 class="t" style="margin:0 0 16px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:22px;line-height:1.3;color:#111a18">Uw inlogcode</h1>
+<p class="t" style="margin:0 0 16px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#111a18">Voer deze code in om u aan te melden bij {{client_name}}:</p>
+<p class="t" style="margin:0 0 16px;font-family:Menlo,Consolas,monospace;font-size:32px;line-height:1.3;letter-spacing:4px;word-break:break-all;color:#111a18">{{code}}</p>
+<p class="t" style="margin:0 0 16px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#111a18">De code is 10 minuten geldig. Geef hem aan niemand door.</p>
+<p class="m" style="margin:24px 0 0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#46544f">Hebt u niet om deze code gevraagd, negeer dan dit bericht.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

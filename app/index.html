@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- No address leaves with any request until a token in it is gone (pages/signin/memory.ts). -->
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Odin</title>
+    <!-- Odin's marks, until the customer's are known (boot/marks.ts). -->
+    <!-- The icon of the tab has no background. The two pictures are for a browser that draws no SVG there. -->
+    <link
+      rel="icon"
+      href="/icons/odin-tab-32.png"
+      type="image/png"
+      sizes="32x32"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      href="/icons/odin-tab-32-dark.png"
+      type="image/png"
+      sizes="32x32"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" href="/icons/odin-tab.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/icons/odin-touch-180.png" />
+    <link rel="manifest" href="/odin.webmanifest" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

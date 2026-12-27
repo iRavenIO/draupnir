@@ -1,0 +1,12 @@
+Subject: Bestätigen Sie Ihre E-Mail-Adresse für {{brand_name}}
+
+Bestätigen Sie Ihre E-Mail-Adresse
+
+Bestätigen Sie, dass diese Adresse zu Ihrem Konto bei {{brand_name}} gehört.
+
+Adresse bestätigen:
+{{link}}
+
+Wenn Sie das nicht angefordert haben, ignorieren Sie diese Nachricht.
+
+{{brand_name}}

@@ -1,0 +1,11 @@
+Subject: Activity in your account at {{brand_name}}
+
+Activity in your account
+
+This happened in your account at {{brand_name}}:
+
+{{what}}
+
+If this was you, you can ignore this message. If it was not, contact your administrator.
+
+{{brand_name}}

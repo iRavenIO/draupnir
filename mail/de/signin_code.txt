@@ -1,0 +1,13 @@
+Subject: Ihr Anmeldecode für {{brand_name}}
+
+Ihr Anmeldecode
+
+Geben Sie diesen Code ein, um sich bei {{client_name}} anzumelden:
+
+{{code}}
+
+Er ist 10 Minuten gültig. Geben Sie ihn an niemanden weiter.
+
+Wenn Sie diesen Code nicht angefordert haben, ignorieren Sie diese Nachricht.
+
+{{brand_name}}

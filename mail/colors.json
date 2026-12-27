@@ -1,0 +1,20 @@
+{
+  "light": {
+    "background": "#f4f6f5",
+    "card": "#ffffff",
+    "border": "#dce2df",
+    "text": "#111a18",
+    "muted": "#46544f",
+    "link": "#1c6656",
+    "mark": "#c4481a"
+  },
+  "dark": {
+    "background": "#121817",
+    "card": "#1a2220",
+    "border": "#2b3633",
+    "text": "#ecf1ef",
+    "muted": "#abb9b4",
+    "link": "#83cdb9",
+    "mark": "#f5885d"
+  }
+}

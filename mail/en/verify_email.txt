@@ -1,0 +1,12 @@
+Subject: Confirm your email address for {{brand_name}}
+
+Confirm your email address
+
+Confirm that this address is yours for your account at {{brand_name}}.
+
+Confirm the address:
+{{link}}
+
+If you did not ask for this, ignore this message.
+
+{{brand_name}}
