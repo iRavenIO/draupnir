@@ -4,3 +4,4 @@ dist-mail
 **/test-results
 **/playwright-report
 .git
+.yggdrasil
