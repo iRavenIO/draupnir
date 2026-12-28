@@ -237,7 +237,9 @@
     "profile": "See your name and profile",
     "offline_access": "Stay signed in while you are away",
     "huginn_call": "Use AI models in your name. This counts against your limits.",
-    "muninn_user": "Read, change and delete every file in your space, also those in the trash"
+    "muninn_user": "Read, change and delete every file in your space, also those in the trash",
+    "forseti_effective": "Read the policy that holds for you",
+    "brokkr_index": "See the skills that are shared with you"
   },
   "signedOut": {
     "text": "You can close this page."
@@ -384,7 +386,9 @@
       "scope": {
         "models": "Call models",
         "data": "Use your own data",
-        "records": "Send records of calls"
+        "records": "Send records of calls",
+        "policy": "Read the policy that holds for you",
+        "skills": "See the skills that are shared with you"
       },
       "scopeText": {
         "models": "It can call models in your name, and the calls count as your usage.",

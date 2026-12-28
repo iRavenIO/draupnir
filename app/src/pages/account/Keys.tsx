@@ -16,10 +16,12 @@ const PATH = `${ME}/keys`;
 const read = (body: unknown) => entries(body, 'keys');
 
 /** What a key may do, and the word for each. `huginn.call` is what a key holds when nothing is said. */
-const WORDS: Record<string, 'models' | 'data' | 'records'> = {
+const WORDS: Record<string, 'models' | 'data' | 'records' | 'policy' | 'skills'> = {
   'huginn.call': 'models',
   'muninn.user': 'data',
   'saga.ingest': 'records',
+  'forseti.effective': 'policy',
+  'brokkr.index': 'skills',
 };
 const PLAIN = 'huginn.call';
 
@@ -37,7 +39,7 @@ export function Keys() {
   useUnsaved(name || until ? t('safe.section.leave') : undefined);
   // The example asks for the models: without them it would lead nowhere.
   const { models, memory, records } = useSession().boot.portal;
-  // A product that is off is not offered.
+  // A product that is off is not offered, nor one that the settings of the portal do not name.
   const offered = [models && PLAIN, memory && 'muninn.user', records && 'saga.ingest'].filter(
     (one): one is string => Boolean(one),
   );

@@ -237,7 +237,9 @@
     "profile": "Ihren Namen und Ihr Profil sehen",
     "offline_access": "Angemeldet bleiben, wenn Sie nicht da sind",
     "huginn_call": "KI-Modelle in Ihrem Namen nutzen. Das zählt gegen Ihre Limits.",
-    "muninn_user": "Alle Dateien in Ihrem Bereich lesen, ändern und löschen, auch die im Papierkorb"
+    "muninn_user": "Alle Dateien in Ihrem Bereich lesen, ändern und löschen, auch die im Papierkorb",
+    "forseti_effective": "Die Richtlinie lesen, die für Sie gilt",
+    "brokkr_index": "Die Skills sehen, die mit Ihnen geteilt sind"
   },
   "signedOut": {
     "text": "Sie können diese Seite schließen."
@@ -384,7 +386,9 @@
       "scope": {
         "models": "Modelle aufrufen",
         "data": "Ihre eigenen Daten nutzen",
-        "records": "Aufzeichnungen von Aufrufen senden"
+        "records": "Aufzeichnungen von Aufrufen senden",
+        "policy": "Die Richtlinie lesen, die für Sie gilt",
+        "skills": "Die Skills sehen, die mit Ihnen geteilt sind"
       },
       "scopeText": {
         "models": "Er kann in Ihrem Namen Modelle aufrufen. Die Aufrufe zählen zu Ihrem Verbrauch.",
