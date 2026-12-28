@@ -2,7 +2,7 @@
 // another origin for anything. It needs "npm run build" and Go, no stack.
 import { expect, test } from '@playwright/test';
 
-import { serve } from './serve';
+import { serve, withoutBarRoom } from './serve';
 
 let pagesOf: Awaited<ReturnType<typeof serve>>;
 let origin = '';
@@ -81,6 +81,7 @@ const long = 'a'.repeat(63);
 for (const width of [320, 1280]) {
   test(`consent at ${width} px shows who asks and where it returns`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
+    await withoutBarRoom(page);
     const answers: Record<string, unknown> = {
       '/odin/v1/install': { state: 'installed', steps: [] },
       '/odin/v1/brand': brand,

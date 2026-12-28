@@ -36,7 +36,7 @@ An owner sets a name, a colour and a logo for light and for dark (`app/src/boot/
 
 ## Browser tests
 
-`e2e` runs the built portal on yggdrasil's [serve](https://github.com/iRavenIO/yggdrasil/tree/main/serve) with made-up answers and fails on a request to another origin. `e2e:origin` is the part of it without the safe. With `SHOTS=<folder>` the pages are kept as pictures.
+`e2e` runs the built portal on yggdrasil's [serve](https://github.com/iRavenIO/yggdrasil/tree/main/serve) with made-up answers and fails on a request to another origin. The pages are measured without the room that they keep for a scroll bar (`withoutBarRoom` in `serve.ts`), since its width depends on the system. `e2e:origin` is the part of it without the safe. With `SHOTS=<folder>` the pages are kept as pictures.
 
 `signin.spec.ts` opens every page before signing in with four test brands, in light and dark, and computes the contrast of what is painted. `pictures.spec.ts` keeps a picture of every view, light and dark, wide and on a phone; it does nothing without `PICTURES=<folder>`.
 

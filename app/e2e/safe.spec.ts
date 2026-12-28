@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 
 import { muninn, refusal } from '../src/mocks/muninn';
-import { serve } from './serve';
+import { serve, withoutBarRoom } from './serve';
 
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const part = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -81,6 +81,7 @@ test.afterAll(() => {
 
 let faults: string[];
 test.beforeEach(async ({ page }) => {
+  await withoutBarRoom(page);
   store = muninn();
   faults = [];
   page.on('pageerror', (error) => faults.push(error.message));
@@ -124,6 +125,10 @@ test('a note is made, written, saved and saved again over the network', async ({
 
   // Closing the tab with a text that is not saved asks, and staying keeps it.
   await text.fill('not saved');
+  // The page listens for the closing a moment after the text is typed, and no person closes it that fast.
+  await page.waitForFunction(
+    () => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })),
+  );
   const asked = page.waitForEvent('dialog');
   const closing = page.close({ runBeforeUnload: true });
   const dialog = await asked;
@@ -169,6 +174,7 @@ test('the places of the top bar stand clear of each other on a phone, in German 
   browser,
 }) => {
   const page = await browser.newPage({ locale: 'de-DE', viewport: { width: 320, height: 800 } });
+  await withoutBarRoom(page);
   await page.addInitScript(() => window.sessionStorage.setItem('odin.portal.refresh', 'r'));
   await page.goto(`${origin}/safe`);
   await expect(page.getByRole('link', { name: 'Meine Dateien' })).toBeVisible();
