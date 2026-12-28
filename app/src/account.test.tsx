@@ -458,6 +458,20 @@ describe('what a new key may do', () => {
     expect(await row('new')).not.toContain('Call models');
   });
 
+  test('a key that reads the policy or the skills is shown with its words, and neither is offered', async () => {
+    listed([
+      { id: 'key_1', name: 'reader', hint: 'aaaa', scopes: ['forseti.effective', 'brokkr.index'] },
+    ]);
+    const user = await open('/account/keys');
+    const row = (await screen.findByText('reader')).closest('tr')?.textContent ?? '';
+    expect(row).toContain('Read the policy that holds for you');
+    expect(row).toContain('See the skills that are shared with you');
+    expect(row).not.toMatch(/forseti|brokkr/);
+    await nameIt(user);
+    expect(screen.queryByRole('checkbox', { name: /policy|skills/ })).toBeNull();
+    expect(box('Call models')).toBeTruthy();
+  });
+
   test('switched off, no choice is shown', async () => {
     listed();
     on('post /heimdall/v1/me/keys', 403, {

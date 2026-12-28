@@ -10,7 +10,16 @@ import { band, Failed, formClass, Loading, Page, Refusal, Stated, useSend } from
 import { post } from './transaction';
 import { useTransaction } from './useTransaction';
 
-const SCOPES = ['openid', 'email', 'profile', 'offline_access', 'huginn.call', 'muninn.user'];
+const SCOPES = [
+  'openid',
+  'email',
+  'profile',
+  'offline_access',
+  'huginn.call',
+  'muninn.user',
+  'forseti.effective',
+  'brokkr.index',
+];
 // What can change or delete something stands out.
 const CHANGES = ['muninn.user'];
 

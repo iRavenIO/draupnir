@@ -237,7 +237,9 @@
     "profile": "Je naam en profiel zien",
     "offline_access": "Ingelogd blijven als je er niet bent",
     "huginn_call": "AI-modellen in je naam gebruiken. Dit telt mee voor je limieten.",
-    "muninn_user": "Alle bestanden in je ruimte lezen, wijzigen en verwijderen, ook die in de prullenbak"
+    "muninn_user": "Alle bestanden in je ruimte lezen, wijzigen en verwijderen, ook die in de prullenbak",
+    "forseti_effective": "Het beleid lezen dat voor je geldt",
+    "brokkr_index": "De vaardigheden zien die met je zijn gedeeld"
   },
   "signedOut": {
     "text": "Je kunt deze pagina sluiten."
@@ -384,7 +386,9 @@
       "scope": {
         "models": "Modellen aanroepen",
         "data": "Uw eigen gegevens gebruiken",
-        "records": "Verslagen van aanroepen sturen"
+        "records": "Verslagen van aanroepen sturen",
+        "policy": "Het beleid lezen dat voor u geldt",
+        "skills": "De vaardigheden zien die met u zijn gedeeld"
       },
       "scopeText": {
         "models": "Hij kan in uw naam modellen aanroepen. De aanroepen tellen als uw gebruik.",

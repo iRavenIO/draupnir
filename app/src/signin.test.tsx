@@ -856,6 +856,22 @@ describe('what an application may do, in words', () => {
   });
 });
 
+describe('what an application may only read', () => {
+  test('the policy and the shared skills are said in plain words, and do not stand out', async () => {
+    mock(txn({ state: 'consent', scopes: ['forseti.effective', 'brokkr.index', 'muninn.user'] }));
+    await app.open('/consent?txn=txn_1');
+    await heading('Give access to your account?');
+    const [policy, skills, files] = screen.getAllByRole('listitem');
+    expect(policy!.textContent).toBe('Read the policy that holds for you');
+    expect(skills!.textContent).toBe('See the skills that are shared with you');
+    expect([policy, skills, files].map((one) => one!.className.includes('font-semibold'))).toEqual([
+      false,
+      false,
+      true,
+    ]);
+  });
+});
+
 describe('where the end of a sign-in may lead', () => {
   test.each([
     'https://app.example/cb?code=1',

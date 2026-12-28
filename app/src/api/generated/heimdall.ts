@@ -470,9 +470,60 @@ export interface paths {
         /** The keys, newest first. No key's string is ever listed. A signed-in member with heimdall.keys.read. */
         get: operations["listKeys"];
         put?: never;
-        /** Make a key of the installation. A signed-in member with heimdall.keys.write who holds every scope asked for. */
+        /** Make a key of the installation. A signed-in member with heimdall.keys.write who holds every scope asked for. brokkr.offer needs act_for_user beside it. */
         post: operations["createKey"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/heimdall/v1/key-scopes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every scope a key of the installation may hold, by name, with the roles that may give it. A signed-in member with heimdall.keys.read. */
+        get: operations["listKeyScopes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/heimdall/v1/key-clients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What installation keys belong to, by name, each with the number of its keys that work. These are no clients that sign people in. A signed-in member with heimdall.keys.read. */
+        get: operations["listKeyClients"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/heimdall/v1/key-clients/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove a key client that has no key that works. Its id is never used again. An owner or an administrator. */
+        delete: operations["removeKeyClient"];
         options?: never;
         head?: never;
         patch?: never;
@@ -944,7 +995,7 @@ export interface paths {
         /** Users, the newest first. Also attr.<name>=<value>. The deleted only with status=deleted. */
         get: operations["listUsers"];
         put?: never;
-        /** Make an account. Without a password a link to set one is mailed. Attributes and groups also need users.write. */
+        /** Make an account. Without a password a link to set one is mailed. Attributes and groups also need users.write. brokkr_publish is written by a signed-in person only, never by a key, and by a manager only with the right for it. */
         post: operations["addUser"];
         delete?: never;
         options?: never;
@@ -967,7 +1018,7 @@ export interface paths {
         delete: operations["removeUser"];
         options?: never;
         head?: never;
-        /** Change a user over a version. Suspending ends every sign-in and stops the keys. */
+        /** Change a user over a version. Suspending ends every sign-in and stops the keys. brokkr_publish is written by a signed-in person only, never by a key, and by a manager only with the right for it. */
         patch: operations["changeUser"];
         trace?: never;
     };
@@ -1187,6 +1238,10 @@ export interface components {
         Transaction: {
             /** @description What the application asks; empty in mode direct. */
             scopes: string[];
+            /** @description What a scope allows, in one English sentence of plain text that a page escapes, by scope. Only for scopes that the deployment declares. */
+            scope_texts?: {
+                [key: string]: string;
+            };
             transaction: string;
             /** @enum {string} */
             mode: "oidc" | "direct";
@@ -1272,11 +1327,30 @@ export interface components {
             version: number;
             secret?: string;
         };
+        KeyScope: {
+            scope: string;
+            roles: string[];
+            strong: boolean;
+            /**
+             * @description file: declared by the deployment
+             * @enum {string}
+             */
+            source: "code" | "file";
+        };
+        KeyClient: {
+            id: string;
+            name: string;
+            created_by: string;
+            created_at: string;
+            live_keys: number;
+        };
         Key: {
             id: string;
             name: string;
             hint: string;
             owner_user: string | null;
+            /** @description The key client the key belongs to. It is no client that signs people in. */
+            client: string | null;
             scopes: string[];
             expires_at: string | null;
             created_by: string;
@@ -2390,6 +2464,8 @@ export interface operations {
                             name?: string;
                             hint?: string;
                             owner_user?: string | null;
+                            /** @description The key client the key belongs to. It is no client that signs people in. */
+                            client?: string | null;
                             scopes?: string[];
                             expires_at?: string | null;
                             created_by?: string;
@@ -2422,6 +2498,11 @@ export interface operations {
                     scopes: string[];
                     /** Format: date-time */
                     expires_at?: string;
+                    /** @description The key client the key belongs to for life: a new one by name, or one that is there by id. A key that joins one reaches everything that belongs to it in every service, so only an owner or an administrator may give an id. A name that is taken is refused. */
+                    client?: {
+                        id?: string;
+                        name?: string;
+                    };
                 };
             };
         };
@@ -2437,6 +2518,8 @@ export interface operations {
                         name?: string;
                         hint?: string;
                         owner_user?: string | null;
+                        /** @description The key client the key belongs to. It is no client that signs people in. */
+                        client?: string | null;
                         scopes?: string[];
                         expires_at?: string | null;
                         created_by?: string;
@@ -2450,6 +2533,84 @@ export interface operations {
             400: components["responses"]["Error"];
             401: components["responses"]["Error"];
             403: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
+    listKeyScopes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The scopes. A key with a strong one decides over access by group and attribute in every product, like an administrator. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        scopes: components["schemas"]["KeyScope"][];
+                    };
+                };
+            };
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
+    listKeyClients: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The key clients. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        key_clients: components["schemas"]["KeyClient"][];
+                    };
+                };
+            };
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            429: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
+    removeKeyClient: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description It is removed, now or before. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            404: components["responses"]["Error"];
             429: components["responses"]["Error"];
             503: components["responses"]["Error"];
         };
@@ -2476,6 +2637,8 @@ export interface operations {
                         name?: string;
                         hint?: string;
                         owner_user?: string | null;
+                        /** @description The key client the key belongs to. It is no client that signs people in. */
+                        client?: string | null;
                         scopes?: string[];
                         expires_at?: string | null;
                         created_by?: string;
@@ -3601,6 +3764,8 @@ export interface operations {
                             name?: string;
                             hint?: string;
                             owner_user?: string | null;
+                            /** @description The key client the key belongs to. It is no client that signs people in. */
+                            client?: string | null;
                             scopes?: string[];
                             expires_at?: string | null;
                             created_by?: string;
@@ -3630,7 +3795,7 @@ export interface operations {
             content: {
                 "application/json": {
                     name: string;
-                    /** @description of huginn.call, muninn.user and saga.ingest; huginn.call when left out. saga.ingest sends records of calls and reads nothing; no application may have it */
+                    /** @description of huginn.call, muninn.user, forseti.effective, brokkr.index, brokkr.offer, saga.ingest and vor.send; huginn.call when left out. brokkr.offer offers a version at Brokkr and is refused with 403 to a user who may not publish there; no application may have it. forseti.effective reads the policy that holds for the user, brokkr.index the skills that are shared with them. saga.ingest sends records of calls, vor.send the records of a device, and neither reads content; no application may have these two. Also the scopes that the deployment declares for such keys */
                     scopes?: string[];
                     expires_at?: string;
                 };
@@ -3648,6 +3813,8 @@ export interface operations {
                         name?: string;
                         hint?: string;
                         owner_user?: string | null;
+                        /** @description The key client the key belongs to. It is no client that signs people in. */
+                        client?: string | null;
                         scopes?: string[];
                         expires_at?: string | null;
                         created_by?: string;
@@ -4257,8 +4424,8 @@ export interface operations {
                     direct_signin?: boolean;
                     /** @description The installation's own app: its own screens give all its scopes without a page of consent. Only the owner sets it, on a public client with direct_signin; every change of such a client is then the owner's. */
                     own_app?: boolean;
-                    /** @description What the application may ask for. Holds openid. */
-                    scopes?: ("openid" | "email" | "profile" | "offline_access" | "huginn.call" | "muninn.user")[];
+                    /** @description What the application may ask for: openid, email, profile, offline_access, huginn.call, muninn.user, forseti.effective, brokkr.index, and the scopes that the deployment declares for applications. Holds openid. */
+                    scopes?: string[];
                 };
             };
         };
@@ -4328,8 +4495,8 @@ export interface operations {
                     direct_signin?: boolean;
                     /** @description The installation's own app: its own screens give all its scopes without a page of consent. Only the owner sets it, on a public client with direct_signin; every change of such a client is then the owner's. */
                     own_app?: boolean;
-                    /** @description What the application may ask for. Holds openid. */
-                    scopes?: ("openid" | "email" | "profile" | "offline_access" | "huginn.call" | "muninn.user")[];
+                    /** @description What the application may ask for: openid, email, profile, offline_access, huginn.call, muninn.user, forseti.effective, brokkr.index, and the scopes that the deployment declares for applications. Holds openid. */
+                    scopes?: string[];
                 };
             };
         };
