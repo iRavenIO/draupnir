@@ -4,7 +4,10 @@ import type { components } from '../../api/generated/heimdall';
 import { isRecord, textOf } from '../../api/read';
 
 export type Provider = components['schemas']['Transaction']['ways']['providers'][number];
-export type Transaction = components['schemas']['Transaction'];
+// The pinned description may be older than a state that a page here knows.
+export type Transaction = Omit<components['schemas']['Transaction'], 'state'> & {
+  state: (typeof STATES)[number];
+};
 
 export const BASE = '/heimdall/v1';
 
@@ -21,11 +24,20 @@ export class Refused extends ApiError {
   }
 }
 const unreadable = () => new ApiError(200, 'internal', 'The answer could not be read.');
+/** Heimdall is newer than these pages and asks for a step that they do not have. */
+export const UNKNOWN_STATE = 'unknown_state';
 
 const strings = (value: unknown) =>
   Array.isArray(value) ? value.filter((one): one is string => typeof one === 'string') : [];
 
-const STATES = ['first_factor', 'second_factor', 'verify_email', 'consent', 'ready'] as const;
+const STATES = [
+  'first_factor',
+  'second_factor',
+  'new_password',
+  'verify_email',
+  'consent',
+  'ready',
+] as const;
 
 // A host with its port, or the scheme of an application's own address: printable ASCII, and no longer
 // than a host can be. Anything else counts as not told; a shortened host could hide whose it is.
@@ -45,8 +57,11 @@ export function readTransaction(body: unknown, id: string): Transaction {
   const ways = body['ways'];
   const client = body['client'];
   const registration = textOf(body['registration']);
-  if (body['transaction'] !== id || !state || !isRecord(ways) || !isRecord(client)) {
-    throw unreadable();
+  if (body['transaction'] !== id || !isRecord(ways) || !isRecord(client)) throw unreadable();
+  if (!state) {
+    throw textOf(body['state'])
+      ? new ApiError(200, UNKNOWN_STATE, 'The state of the sign-in is not known here.')
+      : unreadable();
   }
   const providers = Array.isArray(ways['providers']) ? ways['providers'] : [];
   return {
@@ -105,6 +120,7 @@ export function safeRedirect(value: unknown): string | undefined {
 const PAGES: Record<Transaction['state'], string> = {
   first_factor: '/signin',
   second_factor: '/signin/second',
+  new_password: '/signin/new-password',
   verify_email: '/verify',
   consent: '/consent',
   ready: '/signin',

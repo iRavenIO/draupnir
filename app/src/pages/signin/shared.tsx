@@ -127,6 +127,7 @@ const OWN = [
   'email_not_verified',
   'registration_closed',
   'email_taken',
+  'unknown_state',
 ];
 
 /** The one shape of a notice: it fills the width that it stands in. */

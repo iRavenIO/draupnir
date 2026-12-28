@@ -16,6 +16,7 @@ import { SetupPage } from './pages/Setup';
 import { Consent } from './pages/signin/Consent';
 import { ErrorPage } from './pages/signin/ErrorPage';
 import { Forgot } from './pages/signin/Forgot';
+import { NewPassword } from './pages/signin/NewPassword';
 import { Register } from './pages/signin/Register';
 import { Reset } from './pages/signin/Reset';
 import { Loading, Page as SignInPage, Stated } from './pages/signin/shared';
@@ -46,6 +47,7 @@ const signIn = (path: string, name: string): Page => ({
 export const pages: Page[] = [
   signIn('/signin', 'signin'),
   signIn('/signin/second', 'second'),
+  signIn('/signin/new-password', 'newPassword'),
   signIn('/register', 'register'),
   signIn('/verify', 'verify'),
   signIn('/forgot', 'forgot'),
@@ -67,6 +69,7 @@ export const pages: Page[] = [
 const signInPages: Record<string, React.ReactNode> = {
   '/signin': <SignIn />,
   '/signin/second': <SecondFactor />,
+  '/signin/new-password': <NewPassword />,
   '/register': <Register />,
   '/verify': <Verify />,
   '/forgot': <Forgot />,
