@@ -49,6 +49,7 @@
     "notFoundText": "Unter dieser Adresse gibt es nichts.",
     "signin": "Bei {{name}} anmelden",
     "second": "Noch ein Schritt",
+    "newPassword": "Wählen Sie Ihr eigenes Passwort",
     "register": "Ihr Konto erstellen",
     "verify": "Sehen Sie in Ihre E-Mails",
     "forgot": "Passwort vergessen?",
@@ -174,6 +175,11 @@
     "length": "Das Passwort muss {{min}} bis {{max}} Zeichen lang sein.",
     "wrongLength": "Das Passwort ist zu kurz oder zu lang."
   },
+  "newPassword": {
+    "why": "Dieses Passwort wurde von jemand anderem festgelegt. Wählen Sie Ihr eigenes, um fortzufahren.",
+    "another": "Dieses Passwort kann nicht verwendet werden. Wählen Sie ein anderes als das Passwort, das Sie erhalten haben.",
+    "refused": "Dieses Passwort kann nicht verwendet werden. Es ist zu kurz oder zu lang, oder es ist das Passwort, das Sie erhalten haben."
+  },
   "register": {
     "name": "Anzeigename",
     "accept": "Ich stimme den Nutzungsbedingungen zu",
@@ -264,6 +270,7 @@
     "second_factor_required": "Ein zweiter Faktor ist erforderlich.",
     "store_unavailable": "Der Dienst ist gerade nicht verfügbar. Versuchen Sie es später erneut.",
     "transaction_expired": "Diese Anmeldung ist abgelaufen.",
+    "unknown_state": "Diese Seite kennt den nächsten Schritt der Anmeldung nicht. Laden Sie sie neu. Hilft das nicht, fragen Sie die Person, die diesen Dienst verwaltet.",
     "version_conflict": "Inzwischen hat sich etwas geändert. Beginnen Sie neu.",
     "noAnswer": "Der Server antwortet nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "kept": "Ihre Eingaben bleiben erhalten, außer Passwörtern und Codes.",

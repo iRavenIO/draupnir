@@ -14,6 +14,7 @@ import {
   post,
   readTransaction,
   safeRedirect,
+  UNKNOWN_STATE,
   type Transaction,
 } from './transaction';
 
@@ -132,6 +133,11 @@ export function useTransaction() {
         memory.bodies.delete(txn);
         setAttempt((one) => one + 1);
         return;
+      }
+      // The step is done, and these pages lack the next one: the form has nothing left to send.
+      if (error instanceof ApiError && error.code === UNKNOWN_STATE) {
+        memory.bodies.delete(txn);
+        return setFailure(error);
       }
       throw error;
     }

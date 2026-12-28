@@ -49,6 +49,7 @@
     "notFoundText": "Op dit adres staat niets.",
     "signin": "Inloggen bij {{name}}",
     "second": "Nog één stap",
+    "newPassword": "Kies je eigen wachtwoord",
     "register": "Maak je account",
     "verify": "Kijk in je e-mail",
     "forgot": "Wachtwoord vergeten?",
@@ -174,6 +175,11 @@
     "length": "Het wachtwoord moet {{min}} tot {{max}} tekens lang zijn.",
     "wrongLength": "Het wachtwoord is te kort of te lang."
   },
+  "newPassword": {
+    "why": "Dit wachtwoord is door iemand anders ingesteld. Kies je eigen wachtwoord om verder te gaan.",
+    "another": "Dit wachtwoord kan niet worden gebruikt. Kies een ander wachtwoord dan het wachtwoord dat je hebt gekregen.",
+    "refused": "Dit wachtwoord kan niet worden gebruikt. Het is te kort of te lang, of het is het wachtwoord dat je hebt gekregen."
+  },
   "register": {
     "name": "Weergavenaam",
     "accept": "Ik ga akkoord met de voorwaarden",
@@ -264,6 +270,7 @@
     "second_factor_required": "Er is een tweede stap nodig.",
     "store_unavailable": "De dienst is nu niet beschikbaar. Probeer het later opnieuw.",
     "transaction_expired": "Deze inlogpoging is verlopen.",
+    "unknown_state": "Deze pagina kent de volgende stap van het inloggen niet. Laad de pagina opnieuw. Helpt dat niet, vraag het dan aan de beheerder van deze dienst.",
     "version_conflict": "Er is intussen iets veranderd. Begin opnieuw.",
     "noAnswer": "De server geeft geen antwoord. Controleer je verbinding en probeer het opnieuw.",
     "kept": "Wat je hebt ingevuld blijft staan, behalve wachtwoorden en codes.",

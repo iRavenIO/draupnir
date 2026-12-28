@@ -54,6 +54,7 @@ describe('per state, the right page', () => {
   test.each([
     ['first_factor', '/signin', 'Sign in to Odin'],
     ['second_factor', '/signin/second', 'One more step'],
+    ['new_password', '/signin/new-password', 'Choose your own password'],
     ['verify_email', '/verify', 'Look in your mail'],
     ['consent', '/consent', 'Give access to your account?'],
   ])('%s', async (state, path, name) => {
@@ -82,15 +83,19 @@ describe('per state, the right page', () => {
     expect(screen.getByRole('link', { name: 'Start again' }).getAttribute('href')).toBe('/');
   });
 
-  test.each(['/signin', '/signin/second', '/consent', '/register', '/verify'])(
-    '%s without a transaction goes to /',
-    async (path) => {
-      const server = mock();
-      await app.open(path);
-      await waitFor(() => expect(app.went[0]).toContain('/heimdall/authorize'));
-      expect(server.calls).toEqual([]);
-    },
-  );
+  test.each([
+    '/signin',
+    '/signin/second',
+    '/signin/new-password',
+    '/consent',
+    '/register',
+    '/verify',
+  ])('%s without a transaction goes to /', async (path) => {
+    const server = mock();
+    await app.open(path);
+    await waitFor(() => expect(app.went[0]).toContain('/heimdall/authorize'));
+    expect(server.calls).toEqual([]);
+  });
 
   test('a transaction id that is not one is never put into a path', async () => {
     const server = mock();
@@ -111,6 +116,160 @@ describe('per state, the right page', () => {
     await signIn();
     await heading('One more step');
     expect(server.order()).toEqual([GET, 'POST /signin/password', GET]);
+  });
+});
+
+describe('a password that somebody else set', () => {
+  const NEW = 'POST /signin/new-password';
+  const asked = 'Choose your own password';
+  const own = 'a password of my own';
+  const save = async (secret: string) => {
+    const user = userEvent.setup();
+    if (secret) await user.type(await screen.findByLabelText('New password'), secret);
+    await user.click(button('Save the password'));
+  };
+
+  test('after the password and a second factor a new one is chosen, then away', async () => {
+    const server = mock({
+      'POST /signin/password': json(transaction({ state: 'second_factor' })),
+      'POST /signin/totp': json(transaction({ state: 'new_password' })),
+      [NEW]: json(transaction({ state: 'ready' })),
+    });
+    await app.open('/signin?txn=txn_1');
+    await heading('Sign in to Odin');
+    const user = await signIn();
+    await heading('One more step');
+    await user.type(field('Code from your authenticator app'), '123456{Enter}');
+    await heading(asked);
+    expect(
+      screen.getByText('This password was set by somebody else. Choose your own to go on.'),
+    ).toBeTruthy();
+    await save(own);
+    await left();
+    expect(server.order()).toEqual([
+      GET,
+      'POST /signin/password',
+      'POST /signin/totp',
+      NEW,
+      FINISH,
+    ]);
+    expect(server.calls[3]!.body).toEqual({ transaction: 'txn_1', password: own });
+    const kept = JSON.stringify({ ...window.sessionStorage, ...window.localStorage });
+    expect(kept).not.toContain(own);
+  });
+
+  test('a load in the middle asks for it again, and the next state has its page', async () => {
+    const server = mock({
+      ...txn({ state: 'new_password' }),
+      [NEW]: json(transaction({ state: 'consent' })),
+    });
+    await app.open('/signin/new-password?txn=txn_1');
+    await heading(asked);
+    await save(own);
+    await heading('Give access to your account?');
+    expect(server.order()).toEqual([GET, NEW]);
+  });
+
+  test.each([
+    // Four signs of two parts each: Heimdall counts four, and JavaScript eight.
+    ['too short', '😀😀😀😀', { min: 5, max: 200 }, 'The password must have 5 to 200 characters.'],
+    ['the one that was given', own, { min: 10, max: 200 }, /Choose another one than the password/],
+    [
+      'too short, without the numbers',
+      'short',
+      {},
+      /It is too short or too long, or it is the one/,
+    ],
+    ['the one that was given, without the numbers', own, {}, /or it is the one you were given/],
+    // The reason counts more than what the page would conclude from the length.
+    [
+      'the reason says the same one',
+      'short',
+      { reason: 'same_password', min: 10, max: 200 },
+      /Choose another one than the password/,
+    ],
+    [
+      'the reason says the rules',
+      own,
+      { reason: 'password_rules', min: 10, max: 200 },
+      'The password must have 10 to 200 characters.',
+    ],
+    [
+      'the rules, without the numbers',
+      own,
+      { reason: 'password_rules' },
+      'The password is too short or too long.',
+    ],
+    ['a reason that is not known', own, { reason: 'later' }, /It is too short or too long, or/],
+  ])('refused at the field: %s', async (_, secret, numbers, words) => {
+    mock({
+      ...txn({ state: 'new_password' }),
+      [NEW]: refusal(400, 'invalid_request', { field: 'password', ...numbers }),
+    });
+    await app.open('/signin/new-password?txn=txn_1');
+    await heading(asked);
+    await save(secret);
+    expect(await screen.findByText(words)).toBeTruthy();
+    const input = field('New password');
+    await waitFor(() => expect(document.activeElement).toBe(input));
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.value).toBe('');
+  });
+
+  test('an empty field and a refusal of something else are not sent on or hidden', async () => {
+    const server = mock({
+      ...txn({ state: 'new_password' }),
+      [NEW]: refusal(400, 'invalid_request', { field: 'transaction' }),
+    });
+    await app.open('/signin/new-password?txn=txn_1');
+    await heading(asked);
+    await save('');
+    expect(server.count(NEW)).toBe(0);
+    await save(own);
+    expect((await screen.findByRole('alert')).textContent).toContain('Something in what was sent');
+  });
+
+  test('chosen in another window: the way back to the beginning', async () => {
+    mock({ ...txn({ state: 'new_password' }), [NEW]: refusal(410, 'transaction_expired') });
+    await app.open('/signin/new-password?txn=txn_1');
+    await heading(asked);
+    await save(own);
+    await heading('You are not signed in');
+    expect(screen.getByRole('link', { name: 'Start again' }).getAttribute('href')).toBe('/');
+  });
+
+  test('a transaction in another state shows the page of that state', async () => {
+    const server = mock(txn({ state: 'new_password' }));
+    server.table[NEW] = () => {
+      server.table[GET] = json(transaction({ state: 'verify_email' }));
+      return refusal(409, 'version_conflict', { state: 'verify_email' })();
+    };
+    await app.open('/signin/new-password?txn=txn_1');
+    await heading(asked);
+    await save(own);
+    await heading('Look in your mail');
+  });
+});
+
+describe('a state that these pages do not know', () => {
+  const words = /^This page does not know the next step/;
+
+  test('has its own sentence after a load, and can be asked for again', async () => {
+    const server = mock(txn({ state: 'later' }));
+    await app.open('/signin?txn=txn_1');
+    expect(await screen.findByText(words)).toBeTruthy();
+    server.table[GET] = json(transaction());
+    await userEvent.setup().click(button('Try again'));
+    await heading('Sign in to Odin');
+  });
+
+  test('has it after a step too, and the form of that step is gone', async () => {
+    mock({ 'POST /signin/password': json(transaction({ state: 'later' })) });
+    await app.open('/signin?txn=txn_1');
+    await heading('Sign in to Odin');
+    await signIn();
+    expect(await screen.findByText(words)).toBeTruthy();
+    expect(screen.queryByLabelText('Password')).toBeNull();
   });
 });
 
@@ -760,6 +919,7 @@ describe('while the installation is in setup', () => {
   test.each([
     ['/signin?txn=txn_1', 'first_factor', 'Sign in to Odin'],
     ['/signin/second?txn=txn_1', 'second_factor', 'One more step'],
+    ['/signin/new-password?txn=txn_1', 'new_password', 'Choose your own password'],
     ['/verify?txn=txn_1', 'verify_email', 'Look in your mail'],
     ['/verify?token=tok-secret', 'first_factor', 'Confirm your address'],
     ['/forgot', 'first_factor', 'Forgot your password?'],
@@ -1532,6 +1692,7 @@ describe.each(['light', 'dark'])('axe, %s theme', (theme) => {
     test.each([
       ['/signin?txn=txn_1', 'first_factor'],
       ['/signin/second?txn=txn_1', 'second_factor'],
+      ['/signin/new-password?txn=txn_1', 'new_password'],
       ['/register?txn=txn_1', 'first_factor'],
       ['/verify?txn=txn_1', 'verify_email'],
       ['/verify?token=tok', 'first_factor'],

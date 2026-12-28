@@ -402,6 +402,37 @@ export const views: View[] = [
     with: { [TXN]: transaction({ state: 'second_factor' }) },
     opens: (page) => press(page, 'Use a recovery code'),
   },
+  {
+    no: 'D03',
+    name: 'new-password',
+    path: '/signin/new-password?txn=made-up',
+    with: { [TXN]: transaction({ state: 'new_password' }) },
+  },
+  {
+    no: 'D03',
+    name: 'new-password-refused',
+    path: '/signin/new-password?txn=made-up',
+    with: {
+      [TXN]: transaction({ state: 'new_password' }),
+      [at('/signin/new-password')]: {
+        status: 400,
+        json: {
+          error: { code: 'invalid_request', message: 'refused', details: { field: 'password' } },
+        },
+      },
+    },
+    opens: async (page) => {
+      await type(page, 'New password', 'the one that was given');
+      await press(page, 'Save the password');
+      await expect(page.getByText(/^This password cannot be used/)).toBeVisible();
+    },
+  },
+  {
+    no: 'D03',
+    name: 'unknown-state',
+    path: '/signin?txn=made-up',
+    with: { [TXN]: transaction({ state: 'later' }) },
+  },
   { no: 'D04', name: 'register', path: '/register?txn=made-up' },
   {
     no: 'D04',

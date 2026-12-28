@@ -49,6 +49,7 @@
     "notFoundText": "There is nothing at this address.",
     "signin": "Sign in to {{name}}",
     "second": "One more step",
+    "newPassword": "Choose your own password",
     "register": "Create your account",
     "verify": "Look in your mail",
     "forgot": "Forgot your password?",
@@ -174,6 +175,11 @@
     "length": "The password must have {{min}} to {{max}} characters.",
     "wrongLength": "The password is too short or too long."
   },
+  "newPassword": {
+    "why": "This password was set by somebody else. Choose your own to go on.",
+    "another": "This password cannot be used. Choose another one than the password you were given.",
+    "refused": "This password cannot be used. It is too short or too long, or it is the one you were given."
+  },
   "register": {
     "name": "Display name",
     "accept": "I accept the terms",
@@ -264,6 +270,7 @@
     "second_factor_required": "A second factor is needed.",
     "store_unavailable": "The service is not available right now. Try again later.",
     "transaction_expired": "This sign-in has expired.",
+    "unknown_state": "This page does not know the next step of your sign-in. Load it again. If that does not help, ask whoever manages this service.",
     "version_conflict": "This has changed in the meantime. Start again.",
     "noAnswer": "The server does not answer. Check your connection and try again.",
     "kept": "What you typed is kept, except passwords and codes.",

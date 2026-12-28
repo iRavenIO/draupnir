@@ -105,7 +105,8 @@ Some changes need a sign-in of the last ten minutes. The answer is then `403 for
 ## 5. What the server decides
 
 - **The ways.** Show only what `ways` says is on, in the order of Odin: passkey, providers, password, code.
-- **The next step.** It is the `state` of the last answer. Never skip a step or guess it.
+- **The next step.** It is the `state` of the last answer. Never skip a step or guess it. A later Heimdall may
+  answer a state that your page does not know: say so in a sentence, and do not show an empty page.
 - **An unknown address.** Heimdall gives a known and an unknown address the same answer in the same time. Use the
   same words for both, add no wait and no hint, and never say "there is no such account".
 - **Where a person returns to.** Heimdall checks the return address against the application. Go only to
