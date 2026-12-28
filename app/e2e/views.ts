@@ -3,6 +3,7 @@ import { expect, type Page, type Route } from '@playwright/test';
 
 import { muninn } from '../src/mocks/muninn';
 import { answerOf, brands, hostOf, markAt, type TestBrand } from './brands';
+import { withoutBarRoom } from './serve';
 
 export const now = new Date('2026-12-24T09:42:00Z');
 const ago = (days: number) => new Date(now.getTime() - days * 86_400_000).toISOString();
@@ -851,6 +852,7 @@ const waits = (view: View) => Object.values(view.with ?? {}).includes('never');
 export async function stage(page: Page, origin: string, view: View, brand: TestBrand) {
   page.setDefaultTimeout(30_000);
   await page.clock.setFixedTime(now);
+  await withoutBarRoom(page);
   const store = muninn();
   const note = store.add('work/plan.md', '# Plan\n\nWhat has to be done this week.');
   store.add('work/minutes.md', '# Minutes');

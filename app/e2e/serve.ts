@@ -5,9 +5,21 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
+
+/**
+ * The pages keep room for a scroll bar (scrollbar-gutter in the design package). It is nothing where the
+ * bars lie over the page, as on macOS, and 15 px elsewhere, also when they are hidden. The measures are
+ * those without it, on every system. Adopted, since the policy of the pages refuses a style element.
+ */
+export const withoutBarRoom = (page: Page) =>
+  page.addInitScript(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync('html { scrollbar-gutter: auto !important }');
+    document.adoptedStyleSheets.push(sheet);
+  });
 
 export async function serve(): Promise<{ origin: string; stop: () => void }> {
   const folder = mkdtempSync(join(tmpdir(), 'origin-'));
