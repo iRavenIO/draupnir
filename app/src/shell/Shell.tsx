@@ -6,13 +6,12 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router';
 
 import { Stated } from '../pages/signin/shared';
-import { present } from '../router';
+import { appOf, present } from '../router';
 import { BrandMark } from './Brand';
 import { languageName, ThemeMenu } from './controls';
 import { useAsk } from './leave';
 import { useSession } from './session';
 
-const ACCOUNT = '/account';
 const SECURITY = '/account/security';
 const SAFE = '/safe';
 /** Pages in the menu of the person. "My account" is chosen in the header while a person is on them. */
@@ -30,6 +29,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const { boot, auth, languages, setLanguage, notSaved, name } = useSession();
   const { portal } = boot;
+  const account = appOf(portal) ? '/account/profile' : '/account';
   // A phone has room for the first name only; the rest is still read.
   const [first = '', ...others] = name.split(' ');
   const rest = others.length ? ` ${others.join(' ')}` : '';
@@ -42,7 +42,7 @@ export function Shell({ children }: { children: ReactNode }) {
       aria-current={
         pathname === path ||
         (path === SAFE && pathname.startsWith(`${SAFE}/`)) ||
-        (path === ACCOUNT && OF_ACCOUNT.some(([one]) => one === pathname))
+        (path === account && OF_ACCOUNT.some(([one]) => one === pathname))
           ? 'page'
           : undefined
       }
@@ -77,7 +77,7 @@ export function Shell({ children }: { children: ReactNode }) {
           >
             {link('/', t('nav.home'))}
             {has(SAFE) && link(SAFE, t('nav.safe'))}
-            {link(ACCOUNT, t('common.account'))}
+            {link(account, t('common.account'))}
             {link(SECURITY, t('nav.security'))}
           </nav>
           <ThemeMenu />
@@ -139,7 +139,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       {/* The page with the field of the language says it there. */}
-      {notSaved && pathname !== ACCOUNT && (
+      {notSaved && pathname !== account && (
         <div className="mx-auto w-full max-w-(--width-column) px-4 pt-4 md:px-5">
           <Stated alert words={t('common.languageNotSaved')} />
         </div>

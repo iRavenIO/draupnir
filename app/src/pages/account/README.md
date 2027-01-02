@@ -1,6 +1,8 @@
 # My account
 
-`/account`, `/account/security`, `/account/sessions`, `/account/keys` and `/account/data`: what a signed-in user changes about their own account.
+`/account`, `/account/profile`, `/account/security`, `/account/sessions`, `/account/keys` and `/account/data`: what a signed-in user changes about their own account.
+
+Where the setting `odin.portal.home` is an `https://` address, the portal stands beside an app. Then `/account` is a welcome (`../Welcome.tsx`) with one button into that app, and the profile is at `/account/profile`.
 
 ## Files
 

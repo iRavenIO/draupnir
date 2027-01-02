@@ -611,6 +611,10 @@ export const views: View[] = [
     ...{ no: 'D20', name: 'home-devices-failed', path: '/', signedIn: true, once: 'phone' },
     with: { [at('/me/sessions')]: refused(503, 'store_unavailable') },
   },
+  {
+    ...{ no: 'D20', name: 'welcome', path: '/account', signedIn: true },
+    with: { '/odin/v1/portal': { json: { home: 'https://app.example/start' } } },
+  },
   { no: 'D21', name: 'profile', path: '/account', signedIn: true },
   {
     ...{ no: 'D21', name: 'profile-failed', path: '/account', signedIn: true, once: 'desktop' },

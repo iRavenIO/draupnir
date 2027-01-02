@@ -422,6 +422,11 @@
       "named": "{{greeting}}, {{name}}",
       "all": "Alle Geräte"
     },
+    "welcome": {
+      "title": "Willkommen bei {{name}}",
+      "text": "Sie sind angemeldet, es kann losgehen.",
+      "open": "{{name}} öffnen"
+    },
     "judge": {
       "good": "Ihr Konto ist in Ordnung",
       "oneWay": {
