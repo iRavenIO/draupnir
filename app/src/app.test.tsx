@@ -44,6 +44,21 @@ const parts = [
   { setting: 'show_access', label: 'Who saw my data', paths: ['/access'] },
 ];
 
+test('beside an app of its own, /account leads into the app and the profile has its own address', async () => {
+  app.settings({ home: 'https://app.example/start' });
+  keepSession();
+  await app.open('/account');
+  await title(/^Welcome to /);
+  const open = screen.getByRole('link', { name: /^Open / });
+  expect(open.getAttribute('href')).toBe('https://app.example/start');
+  expect((await axe.run(document.body)).violations).toEqual([]);
+  await userEvent.click(screen.getByRole('link', { name: 'Profile' }));
+  await title('Profile');
+  expect(window.location.pathname).toBe('/account/profile');
+  const mine = screen.getByRole('link', { name: 'My account' });
+  expect(mine.getAttribute('aria-current')).toBe('page');
+});
+
 describe('parts', () => {
   test.each(parts)(
     'PartSwitchedOff_NotInNavigation_NotByAddress ($setting)',

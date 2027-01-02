@@ -422,6 +422,11 @@
       "named": "{{greeting}}, {{name}}",
       "all": "Alle apparaten"
     },
+    "welcome": {
+      "title": "Welkom bij {{name}}",
+      "text": "Je bent aangemeld en kunt beginnen.",
+      "open": "{{name}} openen"
+    },
     "judge": {
       "good": "Uw account is in orde",
       "oneWay": {

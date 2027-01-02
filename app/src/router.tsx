@@ -25,6 +25,7 @@ import { SignedOut } from './pages/signin/SignedOut';
 import { SignIn } from './pages/signin/SignIn';
 import { Verify } from './pages/signin/Verify';
 import { Usage } from './pages/usage/Usage';
+import { Welcome } from './pages/Welcome';
 import { SignedOutHere, useStays } from './shell/leave';
 import { useSession } from './shell/session';
 import { Shell } from './shell/Shell';
@@ -56,6 +57,7 @@ export const pages: Page[] = [
   signIn('/signed-out', 'signedOut'),
   signIn('/error', 'error'),
   { path: '/account', title: 'nav.profile' },
+  { path: '/account/profile', title: 'nav.profile' },
   { path: '/account/security', title: 'nav.security' },
   { path: '/account/sessions', title: 'nav.sessions' },
   { path: '/account/keys', title: 'nav.keys', part: 'keys' },
@@ -80,7 +82,8 @@ const signInPages: Record<string, React.ReactNode> = {
 };
 
 const signedPages: Record<string, React.ReactNode> = {
-  '/account': <Profile />,
+  '/account': <Account />,
+  '/account/profile': <Profile />,
   '/account/security': <Security />,
   // Devices and the account's own data are parts of Security; the old addresses lead there.
   '/account/sessions': <Navigate replace to="/account/security" />,
@@ -142,9 +145,16 @@ function Unsure() {
   );
 }
 
+/** The app that the portal stands beside, when the setting "home" names one. */
+export const appOf = ({ home }: Portal) => (home.startsWith('https://') ? home : undefined);
+
+function Account() {
+  const app = appOf(useSession().boot.portal);
+  return app ? <Welcome app={app} /> : <Profile />;
+}
+
 function Home({ go }: { go: (url: string) => void }) {
-  const { home } = useSession().boot.portal;
-  const outside = home.startsWith('https://') ? home : undefined;
+  const outside = appOf(useSession().boot.portal);
   useEffect(() => {
     if (outside) go(outside);
   }, [outside, go]);
